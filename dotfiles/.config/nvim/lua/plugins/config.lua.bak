@@ -1,0 +1,192 @@
+return{
+  {
+  "echasnovski/mini.surround",
+  recommended = true,
+  keys = function(_, keys)
+    -- Populate the keys based on the user's options
+    local opts = LazyVim.opts("mini.surround")
+    local mappings = {
+      { opts.mappings.add, desc = "Add Surrounding", mode = { "n", "v" } },
+      { opts.mappings.delete, desc = "Delete Surrounding" },
+      { opts.mappings.find, desc = "Find Right Surrounding" },
+      { opts.mappings.find_left, desc = "Find Left Surrounding" },
+      { opts.mappings.highlight, desc = "Highlight Surrounding" },
+      { opts.mappings.replace, desc = "Replace Surrounding" },
+      { opts.mappings.update_n_lines, desc = "Update `MiniSurround.config.n_lines`" },
+    }
+    mappings = vim.tbl_filter(function(m)
+      return m[1] and #m[1] > 0
+    end, mappings)
+    return vim.list_extend(mappings, keys)
+  end,
+  opts = {
+    mappings = {
+      add = "gsa", -- Add surrounding in Normal and Visual modes
+      delete = "gsd", -- Delete surrounding
+      find = "gsf", -- Find surrounding (to the right)
+      find_left = "gsF", -- Find surrounding (to the left)
+      highlight = "gsh", -- Highlight surrounding
+      replace = "gsr", -- Replace surrounding
+      update_n_lines = "gsn", -- Update `n_lines`
+    },
+  },
+},
+ {
+    'nvim-lualine/lualine.nvim',
+    dependencies = { 'nvim-tree/nvim-web-devicons' },
+    config = function ()
+  require('lualine').setup {
+  options = {
+    icons_enabled = true,
+    theme = "auto",
+    component_separators = { left = '', right = ''},
+    section_separators = { left = '', right = ''},
+    disabled_filetypes = {
+      statusline = {},
+      winbar = {},
+    },
+    ignore_focus = {},
+    always_divide_middle = true,
+    always_show_tabline = true,
+    globalstatus = false,
+    refresh = {
+      statusline = 100,
+      tabline = 100,
+      winbar = 100,
+    }
+  },
+  sections = {
+    lualine_a = {'mode'},
+    lualine_b = {'branch', 'diff', 'diagnostics'},
+    lualine_c = {'filename'},
+    lualine_x = {'encoding', 'fileformat', 'filetype'},
+    lualine_y = {'searchcount', 'progress'},
+    lualine_z = {'location'}
+  },
+  inactive_sections = {
+    lualine_a = {},
+    lualine_b = {},
+    lualine_c = {'filename'},
+    lualine_x = {'location'},
+    lualine_y = {},
+    lualine_z = {}
+  },
+  tabline = {},
+  winbar = {},
+  inactive_winbar = {},
+  extensions = {}
+}
+    end},
+  {
+    "catgoose/nvim-colorizer.lua",
+    event = "BufReadPre",
+    opts = { -- set to setup table
+    },
+},
+    {
+  "nvim-neo-tree/neo-tree.nvim",
+  opts = {
+    default_component_configs = {
+      width = 20,  -- Définir la largeur par défaut de NeoTree
+    },
+    filesystem = {
+      filtered_items = {
+        visible = true,
+        show_hidden_count = true,
+        hide_dotfiles = false,
+        hide_gitignored = true,
+        hide_by_name = {
+          -- '.git',
+          -- '.DS_Store',
+          -- 'thumbs.db',
+        },
+        never_show = {},
+      },
+    },
+  }},
+    {
+    "folke/snacks.nvim",
+    opts = {
+       terminal = {
+         win = {
+           position = "float",
+          border = "rounded",
+         },
+       },
+  --dashboard = { example = "chafa" },
+    },
+  },
+   {
+  "folke/tokyonight.nvim",
+  opts = {
+    transparent = true,
+    style = "storm",
+    styles = {
+      sidebars = "transparent",
+      floats = "transparent",
+    },
+    on_colors = function(colors)
+        colors.bg_statusline = colors.none -- To check if its working try something like "#ff00ff" instead of colors.none
+      end,
+  },
+},
+  {
+  "navarasu/onedark.nvim",
+    opts = {
+      transparent = true,
+      style = 'deep',
+      lualine = {
+        transparent = true, -- lualine center bar transparency
+    },
+    }
+  -- Configure LazyVim to load gruvbox
+},
+  {
+    "LazyVim/LazyVim",
+    opts = {
+      colorscheme = "onedark",
+    },
+  },
+
+    {
+    "neovim/nvim-lspconfig",
+    ---@class PluginLspOpts
+    opts = {
+      ---@type lspconfig.options
+      servers = {
+        -- pyright will be automatically installed with mason and loaded with lspconfig
+        --pyright = {},
+        clangd = {},
+        lua_ls = {},
+      },
+    },
+  },
+
+    {
+    "Diogo-ss/42-header.nvim",
+    cmd = { "Stdheader" },
+    keys = { "<F1>" },
+    opts = {
+      default_map = true, -- Default mapping <F1> in normal mode.
+      auto_update = true, -- Update header when saving.
+      user = "candriam", -- Your user.
+      mail = "candriam@student.42antananarivo.mg", -- Your mail.
+      -- add other options.
+    },
+    config = function(_, opts)
+      require("42header").setup(opts)
+    end,
+  },
+  {
+  "stevearc/conform.nvim",
+   opts = {
+       format_on_save = false, -- Désactive le formatage à l'enregistrement
+      formatters_by_ft = {
+        lua = { "stylua" },
+        fish = { "fish_indent" },
+        sh = { "shfmt" },
+        c = { "clang-format" },
+        cpp = { "clang-format" },
+      },
+}},
+}
